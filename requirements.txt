@@ -1,0 +1,3 @@
+# Runtime dependencies for botpool + the demo bot.
+python-telegram-bot>=21.0
+python-dotenv>=1.0

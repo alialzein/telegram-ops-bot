@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "botpool"
+version = "0.1.0"
+description = "Multi-bot Telegram framework with Supabase-coordinated leasing and automatic failover."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Ali Alzein" }]
+keywords = ["telegram", "bot", "leader-election", "supabase", "failover"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Communications :: Chat",
+]
+dependencies = [
+  "python-telegram-bot>=21.0",
+]
+
+[project.optional-dependencies]
+demo = ["python-dotenv>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/alialzein/telegram-ops-bot"
+Issues   = "https://github.com/alialzein/telegram-ops-bot/issues"
+
+[tool.setuptools.packages.find]
+include = ["botpool*"]
+exclude = ["examples*", "sql*"]

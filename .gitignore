@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local data
+*.log
+*.sqlite
+*.db
+.cache/
+laptop_id.txt
+
+# OS / misc
+*.bak
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
