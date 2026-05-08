@@ -73,6 +73,10 @@ rightful owner is healthy again and releases on the next tick.
 You need Python 3.10+, a Telegram bot token, your own Telegram user id, and a
 free Supabase project.
 
+Before using this outside a trusted internal laptop pool, read
+[Security Notes](SECURITY.md). The demo Supabase schema is intentionally
+permissive so laptops can coordinate without a server.
+
 ```bash
 # 1. Install
 pip install -r requirements.txt
@@ -213,6 +217,15 @@ Contributions welcome. Particularly:
 - A real test suite (`pytest` + a stub Supabase client)
 - A CLI for admin: `botpool-admin status`, `botpool-admin force <bot> <laptop>`
 - Webhook mode + a sample Edge Function for it
+
+---
+
+## Deployment and security
+
+- [Deployment Guide](DEPLOYMENT.md) covers Supabase setup, laptop rollout, and
+  failover checks.
+- [Security Notes](SECURITY.md) covers `.env` handling, Telegram token
+  rotation, and the broad anon policies in the demo schema.
 
 ---
 

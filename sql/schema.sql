@@ -3,8 +3,14 @@
 -- Paste this into the SQL editor of your Supabase project once.
 -- All three tables are required.
 --
--- The anon key is allowed to read/write everything by default; tighten the
--- policies if you need stricter security (service role + signed JWTs, etc.).
+-- SECURITY NOTE:
+-- This demo schema uses broad anon read/write policies so trusted internal
+-- laptops can coordinate leases without a central server. Do not expose this
+-- Supabase anon key in browser, mobile, or public clients. botpool_registry
+-- stores Telegram bot tokens, so treat access to this project as sensitive.
+-- For production outside a trusted team, replace these policies with a
+-- service-role backend, signed JWT policies, or RPC functions that only expose
+-- the exact lease operations needed.
 
 -- ────────────────────────────────────────────────────────────────────────────
 -- Bot registry: one row per bot in the pool.
@@ -53,7 +59,7 @@ create index if not exists botpool_leases_expires_idx
     on public.botpool_leases(lease_expires);
 
 -- ────────────────────────────────────────────────────────────────────────────
--- RLS — open by default; tighten in production if needed.
+-- RLS - intentionally open for trusted internal laptop pools only.
 -- ────────────────────────────────────────────────────────────────────────────
 alter table public.botpool_registry enable row level security;
 alter table public.botpool_status   enable row level security;
